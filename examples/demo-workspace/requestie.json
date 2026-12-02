@@ -1,0 +1,22 @@
+{
+  "name": "Demo Workspace",
+  "activeEnvironment": "default",
+  "acceptInvalidCerts": false,
+  "defaultAuth": {
+    "type": "none"
+  },
+  "specSources": [
+    {
+      "id": "public-posts",
+      "name": "JSONPlaceholder Public API",
+      "location": "openapi/public-jsonplaceholder.yaml",
+      "defaultBaseUrl": "{{publicApiUrl}}"
+    },
+    {
+      "id": "local-registry",
+      "name": "Local Schema Registry",
+      "location": "openapi/local-schema-registry.yaml",
+      "defaultBaseUrl": "{{localRegistryUrl}}"
+    }
+  ]
+}

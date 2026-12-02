@@ -1,0 +1,36 @@
+{
+  "id": "echo-inspect-demo",
+  "name": "Inspect Request Headers (HTTPBin)",
+  "folder": "Public API",
+  "method": "POST",
+  "url": "{{echoUrl}}/anything",
+  "pathParams": [],
+  "queryParams": [
+    {
+      "key": "source",
+      "value": "requestie",
+      "enabled": true
+    }
+  ],
+  "headers": [
+    {
+      "key": "X-Correlation-Id",
+      "value": "{{$uuid}}",
+      "enabled": true
+    }
+  ],
+  "bodyType": "json",
+  "body": "{\n  \"message\": \"Echo payload\",\n  \"sentAt\": \"{{$isoTimestamp}}\"\n}",
+  "auth": {
+    "type": "inherit"
+  },
+  "extract": [],
+  "assertions": [
+    {
+      "kind": "status_eq",
+      "target": "",
+      "expected": "200",
+      "enabled": true
+    }
+  ]
+}

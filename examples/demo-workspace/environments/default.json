@@ -1,0 +1,12 @@
+{
+  "name": "default",
+  "variables": {
+    "publicApiUrl": "https://jsonplaceholder.typicode.com",
+    "echoUrl": "https://httpbin.org",
+    "localRegistryUrl": "http://127.0.0.1:8081",
+    "apiToken": ""
+  },
+  "secretKeys": [
+    "apiToken"
+  ]
+}

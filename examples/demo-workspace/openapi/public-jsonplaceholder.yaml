@@ -1,0 +1,95 @@
+openapi: 3.0.3
+info:
+  title: JSONPlaceholder Public REST API
+  version: 1.0.0
+  description: Public fake REST API for testing and prototyping HTTP clients.
+servers:
+  - url: https://jsonplaceholder.typicode.com
+paths:
+  /posts:
+    get:
+      operationId: listPosts
+      summary: List posts
+      tags:
+        - Posts
+      parameters:
+        - name: _limit
+          in: query
+          required: false
+          description: Maximum number of posts to return
+          schema:
+            type: integer
+            default: 5
+      responses:
+        "200":
+          description: Array of posts
+    post:
+      operationId: createPost
+      summary: Create a post
+      tags:
+        - Posts
+      x-requestie:
+        extract:
+          - variable: lastPostId
+            jsonPointer: /id
+        assertions:
+          - kind: status_eq
+            target: ""
+            expected: "201"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/NewPost"
+      responses:
+        "201":
+          description: Created post
+  /posts/{id}:
+    get:
+      operationId: getPost
+      summary: Get post by ID
+      tags:
+        - Posts
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+            example: 1
+      responses:
+        "200":
+          description: Single post
+  /users:
+    get:
+      operationId: listUsers
+      summary: List users
+      tags:
+        - Users
+      responses:
+        "200":
+          description: Array of users
+components:
+  schemas:
+    NewPost:
+      type: object
+      required:
+        - title
+        - body
+        - userId
+      additionalProperties: false
+      properties:
+        title:
+          type: string
+          description: Headline of the post
+          example: Hello from Requestie
+        body:
+          type: string
+          description: Markdown or text content
+          example: Sent from a native macOS API client.
+        userId:
+          type: integer
+          minimum: 1
+          description: Author user ID
+          example: 1

@@ -1,0 +1,40 @@
+{
+  "id": "create-post-demo",
+  "name": "Create Post (Public API)",
+  "folder": "Public API",
+  "method": "POST",
+  "url": "{{publicApiUrl}}/posts",
+  "pathParams": [],
+  "queryParams": [],
+  "headers": [
+    {
+      "key": "X-Request-Id",
+      "value": "{{$uuid}}",
+      "enabled": true
+    }
+  ],
+  "bodyType": "json",
+  "body": "{\n  \"title\": \"Hello from Requestie\",\n  \"body\": \"Testing OpenAPI schema validation and live HTTP execution.\",\n  \"userId\": 1\n}",
+  "auth": {
+    "type": "inherit"
+  },
+  "extract": [
+    {
+      "variable": "lastPostId",
+      "jsonPointer": "/id",
+      "enabled": true
+    }
+  ],
+  "assertions": [
+    {
+      "kind": "status_eq",
+      "target": "",
+      "expected": "201",
+      "enabled": true
+    }
+  ],
+  "openApiRef": {
+    "specId": "public-posts",
+    "operationKey": "POST /posts"
+  }
+}

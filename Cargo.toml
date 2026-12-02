@@ -1,0 +1,3 @@
+[workspace]
+members = ["crates/requestie-core", "crates/requestie-app"]
+resolver = "2"

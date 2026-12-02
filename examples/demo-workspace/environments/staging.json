@@ -1,0 +1,12 @@
+{
+  "name": "staging",
+  "variables": {
+    "publicApiUrl": "https://jsonplaceholder.typicode.com",
+    "echoUrl": "https://httpbin.org",
+    "localRegistryUrl": "http://localhost:8081",
+    "apiToken": ""
+  },
+  "secretKeys": [
+    "apiToken"
+  ]
+}

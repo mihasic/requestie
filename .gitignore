@@ -1,0 +1,15 @@
+# Rust & macOS app bundle output
+**/target/
+/build/
+
+# Node / Bun
+**/node_modules/
+**/dist/
+
+# Requestie local secrets & execution history
+**/.secrets.json
+**/.history.json
+*.local.json
+
+# macOS
+.DS_Store

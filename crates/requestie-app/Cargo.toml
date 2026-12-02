@@ -1,0 +1,23 @@
+[package]
+name = "requestie-app"
+version = "0.1.0"
+edition = "2024"
+
+[[bin]]
+name = "requestie"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = "1"
+clap = { version = "4", features = ["derive"] }
+gpui = { package = "gpui-pre", version = "=0.3.15" }
+gpui_platform = { package = "gpui-pre-platform", version = "=0.3.15", features = ["font-kit"] }
+gpui-base = "0.12.0"
+gpui-kit-assets = "0.12.0"
+gpui-component = { version = "0.12.0", features = ["tree-sitter", "tree-sitter-graphql", "tree-sitter-python", "tree-sitter-csharp", "tree-sitter-bash"] }
+lsp-types = "0.97.0"
+requestie-core = { path = "../requestie-core" }
+ropey = "=2.0.0-beta.1"
+serde_json = "1"
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "sync"] }
+uuid = { version = "1", features = ["v4"] }

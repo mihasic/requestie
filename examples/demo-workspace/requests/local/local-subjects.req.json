@@ -1,0 +1,28 @@
+{
+  "id": "local-subjects-demo",
+  "name": "List Local Schema Subjects",
+  "folder": "Local Services",
+  "method": "GET",
+  "url": "{{localRegistryUrl}}/subjects",
+  "pathParams": [],
+  "queryParams": [],
+  "headers": [],
+  "bodyType": "none",
+  "body": "",
+  "auth": {
+    "type": "inherit"
+  },
+  "extract": [],
+  "assertions": [
+    {
+      "kind": "status_eq",
+      "target": "",
+      "expected": "200",
+      "enabled": true
+    }
+  ],
+  "openApiRef": {
+    "specId": "local-registry",
+    "operationKey": "GET /subjects"
+  }
+}

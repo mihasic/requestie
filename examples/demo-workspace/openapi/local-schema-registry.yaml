@@ -1,0 +1,71 @@
+openapi: 3.0.3
+info:
+  title: Local Schema Registry
+  version: 1.0.0
+  description: Local Schema Registry HTTP service running on 127.0.0.1:8081.
+servers:
+  - url: http://127.0.0.1:8081
+paths:
+  /subjects:
+    get:
+      operationId: listSubjects
+      summary: List registered schema subjects
+      tags:
+        - Subjects
+      x-requestie:
+        assertions:
+          - kind: status_eq
+            target: ""
+            expected: "200"
+      responses:
+        "200":
+          description: Array of subject names
+  /config:
+    get:
+      operationId: getGlobalConfig
+      summary: Get global compatibility level
+      tags:
+        - Config
+      responses:
+        "200":
+          description: Global compatibility level
+  /subjects/{subject}/versions:
+    post:
+      operationId: registerSchema
+      summary: Register a new schema version
+      tags:
+        - Subjects
+      parameters:
+        - name: subject
+          in: path
+          required: true
+          schema:
+            type: string
+            example: orders-value
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RegisterSchemaRequest"
+      responses:
+        "200":
+          description: Registered schema ID
+components:
+  schemas:
+    RegisterSchemaRequest:
+      type: object
+      required:
+        - schema
+      properties:
+        schemaType:
+          type: string
+          enum:
+            - AVRO
+            - JSON
+            - PROTOBUF
+          example: JSON
+        schema:
+          type: string
+          description: Serialized schema definition string
+          example: "{\"type\":\"object\",\"properties\":{\"orderId\":{\"type\":\"string\"}}}"

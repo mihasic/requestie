@@ -1,10 +1,11 @@
-use chrono::{SecondsFormat, Utc};
+use jiff::Timestamp;
 use serde::{Deserialize, Serialize};
 use similar::{ChangeTag, TextDiff};
 use std::fs;
 use std::path::Path;
 use uuid::Uuid;
 
+use crate::interp::format_utc_rfc3339_secs;
 use crate::models::{AuthConfig, EnvironmentData, ExecutionResponse, HttpRequestSpec, KeyValueRow};
 
 const HISTORY_FILE: &str = ".history.json";
@@ -99,7 +100,7 @@ pub(crate) fn record_history_entry(
 
     let entry = HistoryEntry {
         id: Uuid::new_v4().to_string(),
-        timestamp_utc: Utc::now().to_rfc3339_opts(SecondsFormat::Secs, true),
+        timestamp_utc: format_utc_rfc3339_secs(Timestamp::now()),
         environment: env_name.to_string(),
         request: sanitized_req,
         response: sanitized_resp,

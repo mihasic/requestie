@@ -333,20 +333,22 @@ pub fn launch(workspace_dir: String) {
             cx.on_action(|_: &QuitApp, cx| cx.quit());
 
             let bounds = Bounds::centered(None, size(px(1360.), px(860.)), cx);
-            let dir = workspace_dir.clone();
-            let rt = rt.clone();
-            cx.open_window(
-                WindowOptions {
-                    window_bounds: Some(WindowBounds::Windowed(bounds)),
-                    ..TitleBar::window_options()
-                },
-                move |window, cx| {
-                    let view = cx.new(|cx| RequestieApp::new(dir, rt, window, cx));
-                    cx.new(|cx| Root::new(view, window, cx))
-                },
-            )
-            .expect("failed to open window");
-            cx.activate(true);
+            cx.spawn(async move |cx| {
+                cx.open_window(
+                    WindowOptions {
+                        window_bounds: Some(WindowBounds::Windowed(bounds)),
+                        ..TitleBar::window_options()
+                    },
+                    move |window, cx| {
+                        let view = cx.new(|cx| RequestieApp::new(workspace_dir, rt, window, cx));
+                        cx.new(|cx| Root::new(view, window, cx))
+                    },
+                )
+                .await
+                .expect("failed to open window");
+                cx.update(|cx| cx.activate(true));
+            })
+            .detach();
         });
 }
 
@@ -1515,7 +1517,7 @@ impl Render for RequestieApp {
             .on_action(cx.listener(|_, _: &ShowAbout, window, cx| {
                 let rx = window.prompt(
                     PromptLevel::Info,
-                    "Requestie 0.1.0",
+                    concat!("Requestie ", env!("CARGO_PKG_VERSION")),
                     Some("Native macOS API Client & OpenAPI Workbench"),
                     &["OK"],
                     cx,

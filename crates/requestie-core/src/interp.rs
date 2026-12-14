@@ -1,4 +1,4 @@
-use chrono::{SecondsFormat, Utc};
+use jiff::Timestamp;
 use std::collections::BTreeMap;
 use uuid::Uuid;
 
@@ -37,11 +37,17 @@ pub fn interpolate(input: &str, vars: &BTreeMap<String, String>) -> String {
     out
 }
 
+pub(crate) fn format_utc_rfc3339_secs(ts: Timestamp) -> String {
+    Timestamp::from_second(ts.as_second())
+        .unwrap_or(ts)
+        .to_string()
+}
+
 fn resolve_token(key: &str, vars: &BTreeMap<String, String>) -> Option<String> {
     match key {
         "$uuid" => Some(Uuid::new_v4().to_string()),
-        "$timestamp" => Some(Utc::now().timestamp().to_string()),
-        "$isoTimestamp" => Some(Utc::now().to_rfc3339_opts(SecondsFormat::Secs, true)),
+        "$timestamp" => Some(Timestamp::now().as_second().to_string()),
+        "$isoTimestamp" => Some(format_utc_rfc3339_secs(Timestamp::now())),
         "$randomInt" => {
             let bytes = Uuid::new_v4();
             let b = bytes.as_bytes();
@@ -145,6 +151,12 @@ mod tests {
         assert!(!rendered.contains("{{$timestamp}}"));
         assert!(!rendered.contains("{{$isoTimestamp}}"));
         assert!(!rendered.contains("{{$randomInt}}"));
+
+        let iso = interpolate("{{$isoTimestamp}}", &vars);
+        assert_eq!(iso.len(), 20);
+        assert!(iso.ends_with('Z'));
+        assert_eq!(&iso[4..5], "-");
+        assert_eq!(&iso[10..11], "T");
     }
 
     #[test]
